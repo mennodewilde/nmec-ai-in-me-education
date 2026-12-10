@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Mechanical Engineering Education — NMEC Interactive Position Paper Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-accent-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group" id="brandHomeBtn" title="Return to Overview">
+        <img src="assets/ai-in-me-emblem.png" alt="AI in ME Emblem" class="brand-emblem" />
+        <div class="brand-titles">
+          <div class="brand-kicker" id="headerKicker">NMEC SYMPOSIUM · 18 NOVEMBER 2026 · UTRECHT</div>
+          <div class="brand-name" id="headerTitle">AI in Mechanical Engineering Education</div>
+          <div class="brand-sub" id="headerSubtitle">NMEC Interactive Synthesis &amp; Position Paper Workspace</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <img src="assets/nmec-logo.png" alt="Netherlands Mechanical Engineering Council (NMEC)" class="nmec-logo-img" />
+        <button class="btn btn-primary" id="openExportModalBtn" type="button">Export / Draft Paper</button>
+      </div>
+    </div>
+
+    <nav class="nav-strip" aria-label="Primary dashboard navigation">
+      <div class="nav-inner">
+        <div class="nav-tabs" id="primaryNav">
+          <button class="nav-btn active" data-view="overview" type="button">Overview</button>
+          <button class="nav-btn" data-view="theme" type="button">Theme Deep-Dive <span class="nav-count">RT1–5</span></button>
+          <button class="nav-btn" data-view="tensions" type="button">Cross-Table Tensions <span class="nav-count" id="navTensionsCount">6</span></button>
+          <button class="nav-btn" data-view="mit" type="button">MIT Benchmark Lens <span class="nav-count">Aug 2026</span></button>
+          <button class="nav-btn" data-view="actions" type="button">Action Agenda <span class="nav-count" id="navActionsCount">13</span></button>
+          <button class="nav-btn" data-view="sources" type="button">Source Registry <span class="nav-count" id="navSourcesCount">21</span></button>
+        </div>
+        <div class="nav-controls">
+          <button class="btn btn-ghost-dark is-on" id="toggleMitOverlayBtn" type="button" title="Show or hide MIT benchmark highlights on overview cards">MIT Overlay: ON</button>
+          <button class="btn btn-ghost-dark" id="toggleEditModeBtn" type="button" title="Toggle inline editing and editorial notes">Edit Mode: OFF</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container" id="appRoot">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Netherlands Mechanical Engineering Council (NMEC)</strong> · AI in Mechanical Engineering Education Symposium (18 November 2026, Utrecht)
+    </div>
+    <div>
+      Every claim preserves its epistemic status and direct source link. Built for collaborative review toward an NMEC Vision &amp; Action Agenda / Position Paper.
+    </div>
+  </footer>
+
+  <!-- Source Inspector / Lightbox Modal -->
+  <div class="modal-backdrop" id="sourceModal" role="dialog" aria-modal="true" aria-labelledby="sourceModalTitle">
+    <div class="modal-dialog" id="sourceModalDialog">
+      <div class="modal-head">
+        <div>
+          <div class="zoom-kicker" id="sourceModalCode">SOURCE</div>
+          <h3 id="sourceModalTitle" style="margin: 0.2rem 0 0 0;">Source Document</h3>
+        </div>
+        <button class="btn btn-sm" id="closeSourceModalBtn" type="button">Close ✕</button>
+      </div>
+      <div class="modal-body" id="sourceModalBody"></div>
+      <div class="modal-foot" id="sourceModalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Export / Sync Modal -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="zoom-kicker">EDITORIAL WORKFLOW &amp; EXPORT</div>
+          <h3 id="exportModalTitle" style="margin: 0.2rem 0 0 0;">Save Edits or Export Draft Position Paper</h3>
+        </div>
+        <button class="btn btn-sm" id="closeExportModalBtn" type="button">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">
+          Edits made in <strong>Edit Mode</strong> are automatically stored in your browser. Use the options below to generate a source-traced draft publication, share updates with NMEC colleagues, or make your changes permanent inside the shared OneDrive workspace.
+        </p>
+
+        <div class="cards-stack" style="margin-top: 1rem;">
+          <div class="item-card status-border-editorial">
+            <div class="item-card-head">
+              <h4 class="item-card-title">1. Export Draft Position Paper / Vision &amp; Action Agenda (.md)</h4>
+              <button class="btn btn-primary btn-sm" id="exportMarkdownBtn" type="button">Download Markdown</button>
+            </div>
+            <p class="item-card-body" style="margin-bottom: 0;">
+              Compiles the overarching thesis, all five Rotating Tables, cross-cutting tensions, MIT benchmark references, actor-grouped actions, editorial review notes, and a full Source Appendix into a clean Markdown document.
+            </p>
+          </div>
+
+          <div class="item-card status-border-workshop">
+            <div class="item-card-head">
+              <h4 class="item-card-title">2. Make Edits Permanent for All Workspace Users (content.js)</h4>
+              <button class="btn btn-navy btn-sm" id="exportContentJsBtn" type="button">Download content.js</button>
+            </div>
+            <p class="item-card-body" style="margin-bottom: 0;">
+              Save the downloaded file as <code>data/content.js</code> (replacing the existing file in GitHub or your local folder) so everyone sees your latest published version immediately.
+            </p>
+          </div>
+
+          <div class="item-card">
+            <div class="item-card-head">
+              <h4 class="item-card-title">3. Exchange / Backup Structured Data (content.json)</h4>
+              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                <button class="btn btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
+                <label class="btn btn-sm" style="margin: 0;">
+                  Import JSON
+                  <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;" />
+                </label>
+              </div>
+            </div>
+            <p class="item-card-body" style="margin-bottom: 0;">
+              Share your edited JSON with table moderators/rapporteurs or load a colleague's JSON feedback directly into the dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm" id="resetBaselineBtn" type="button" style="color: #9E3434; border-color: #EBC0BC;">Reset Local Edits to Baseline</button>
+        <button class="btn btn-sm" id="closeExportModalBtn2" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add New Item Modal (Edit Mode) -->
+  <div class="modal-backdrop" id="addItemModal" role="dialog" aria-modal="true" aria-labelledby="addItemModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="zoom-kicker" id="addItemKicker">ADD EDITORIAL ENTRY</div>
+          <h3 id="addItemModalTitle" style="margin: 0.2rem 0 0 0;">Add Item</h3>
+        </div>
+        <button class="btn btn-sm" id="closeAddItemModalBtn" type="button">Close ✕</button>
+      </div>
+      <form id="addItemForm">
+        <div class="modal-body" id="addItemModalBody"></div>
+        <div class="modal-foot">
+          <button class="btn btn-sm" id="cancelAddItemBtn" type="button">Cancel</button>
+          <button class="btn btn-primary btn-sm" type="submit">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script src="data/content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
